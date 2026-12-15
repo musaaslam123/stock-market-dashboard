@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import dotenv from "dotenv";
+import stockRoutes from "./routes/stockRoutes.js";
 
 dotenv.config();
 
@@ -27,5 +28,5 @@ app.get("/api/health", (req, res) => {
     message: "MarketPulse API is running"
   });
 });
-
+app.use("/api/stocks", stockRoutes);
 export default app;
